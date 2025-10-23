@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triagem Rápida - Telemedicina</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Reset básico (opcional, mas ajuda a padronizar) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* --- Estilos Gerais da Seção --- */
+        .triagem-rapida-section {
+            background-color: #007bff; /* Fundo Azul */
+            padding: 80px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .triagem-container {
+            background-color: #ffffff;
+            padding: 40px 60px; /* Padding maior para o formato "gordinho" */
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 700px; /* Largura máxima para o card (mais largo) */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Animação Sutil no Container */
+        .triagem-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .triagem-title {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .triagem-subtitle {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        /* --- Estilos do Formulário --- */
+        .triagem-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .triagem-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #343a40;
+        }
+
+        .triagem-form input[type="text"],
+        .triagem-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .triagem-form input[type="text"]:focus,
+        .triagem-form select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            outline: none;
+        }
+
+        .triagem-form select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="%23007bff" d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 0.8em;
+        }
+
+        /* --- Estilos dos Botões de Rádio (Vídeo/Chat) --- */
+        .radio-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radio-buttons input[type="radio"] {
+            display: none;
+        }
+
+        .radio-label {
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid transparent;
+        }
+
+        .video-label {
+            background-color: #e6f0ff;
+            color: #007bff;
+        }
+
+        .chat-label {
+            background-color: #f0f0f0;
+            color: #6c757d;
+        }
+
+        /* Efeito quando o rádio está selecionado */
+        .radio-buttons input[type="radio"]:checked + .radio-label {
+            background-color: #007bff;
+            color: #ffffff;
+            border-color: #0056b3;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.4);
+        }
+
+        /* Efeito ao passar o mouse */
+        .radio-label:hover {
+            opacity: 0.8;
+        }
+
+        /* --- Botão de Envio --- */
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        .submit-button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+        /* Estilos do Botão Voltar */
+.botao-voltar {
+    background-color: #fff;
+    color: #009bad;
+    font-size: 14px;
+    text-transform: capitalize;
+    font-weight: 600;
+    min-width: 120px;
+    height: 40px;
+    border-radius: 40px;
+    justify-content: center;
+    transition: none;
+    align-items: center;
+    letter-spacing: 1px;
+    text-decoration: none !important;
+    -webkit-box-shadow: 0px 0px 15px 0px rgba(72, 73, 121, 0.15) !important;
+    -moz-box-shadow: 0px 0px 15px 0px rgba(72, 73, 121, 0.15) !important;
+    box-shadow: 0px 0px 15px 0px rgba(72, 73, 121, 0.15) !important;
+}
+
+.botao-voltar:hover {
+    color: #0056b3; /* Cor mais escura ao passar o mouse */
+    /* Animação suave no hover */
+    transform: translateX(-3px);
+}
+
+/* Ajuste de Responsividade (Media Query) */
+@media (max-width: 768px) {
+    .botao-voltar {
+        font-size: 0.9em; /* Reduz um pouco o tamanho no celular */
+        margin-bottom: 15px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <section class="triagem-rapida-section">
+        <div class="triagem-container">
+            <a href="index.html" class="botao-voltar"><i class="fas fa-arrow-left"></i> Voltar ao Site</a>
+            <h2 class="triagem-title">Triagem Rápida</h2>
+            <p class="triagem-subtitle">Preencha o formulário abaixo para indicarmos o médico ideal para você.</p>
+
+            <form id="triagemForm" class="triagem-form" onsubmit="enviarParaWhatsapp(event)">
+                <div class="form-group">
+                    <label for="localDor">Onde você sente dor?</label>
+                    <input type="text" id="localDor" name="localDor" placeholder="Ex: Cabeça, abdômen, joelho..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tempoSintomas">Há quanto tempo apresenta sintomas?</label>
+                    <input type="text" id="tempoSintomas" name="tempoSintomas" placeholder="Ex: 3 dias, 1 semana, 2 meses..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="diagnosticoAnterior">Já possui diagnóstico médico anterior?</label>
+                    <select id="diagnosticoAnterior" name="diagnosticoAnterior">
+                        <option value="Nao">Não</option>
+                        <option value="Sim">Sim</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Deseja atendimento por:</label>
+                    <div class="radio-buttons">
+                        <input type="radio" id="atendimentoVideo" name="tipoAtendimento" value="Vídeo" checked required>
+                        <label for="atendimentoVideo" class="radio-label video-label">
+                            <i class="fas fa-video"></i> Vídeo
+                        </label>
+
+                        <input type="radio" id="atendimentoChat" name="tipoAtendimento" value="Chat" required>
+                        <label for="atendimentoChat" class="radio-label chat-label">
+                            <i class="fas fa-comment"></i> Chat
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nomeCompleto">Nome Completo</label>
+                    <input type="text" id="nomeCompleto" name="nomeCompleto" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contato">E-mail ou Telefone</label>
+                    <input type="text" id="contato" name="contato" placeholder="Seu melhor e-mail ou telefone" required>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    ENVIAR E INDICAR MÉDICO
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        function enviarParaWhatsapp(event) {
+            // 1. Previne o envio padrão do formulário
+            event.preventDefault();
+
+            // 2. Coleta os valores do formulário
+            const form = document.getElementById('triagemForm');
+            const localDor = encodeURIComponent(form.elements['localDor'].value);
+            const tempoSintomas = encodeURIComponent(form.elements['tempoSintomas'].value);
+            const diagnosticoAnterior = encodeURIComponent(form.elements['diagnosticoAnterior'].value);
+            
+            // Pega o valor do rádio selecionado
+            const tipoAtendimento = encodeURIComponent(document.querySelector('input[name="tipoAtendimento"]:checked').value);
+            
+            const nomeCompleto = encodeURIComponent(form.elements['nomeCompleto'].value);
+            const contato = encodeURIComponent(form.elements['contato'].value);
+
+            // 3. Define o número de telefone e o conteúdo da mensagem (Mato Grosso)
+            const numeroWhatsapp = '556599976939'; 
+            
+            let mensagem = `*NOVA TRIAGEM RÁPIDA - TELEMEDICINA*%0A%0A`;
+            mensagem += `*Nome Completo:* ${nomeCompleto}%0A`;
+            mensagem += `*Contato (E-mail/Telefone):* ${contato}%0A%0A`;
+            mensagem += `*DADOS DA TRIAGEM:*%0A`;
+            mensagem += `*Onde sente dor?* ${localDor}%0A`;
+            mensagem += `*Tempo de Sintomas:* ${tempoSintomas}%0A`;
+            mensagem += `*Diagnóstico Anterior?* ${diagnosticoAnterior}%0A`;
+            mensagem += `*Atendimento Desejado:* ${tipoAtendimento}%0A`;
+            mensagem += `%0A_Mensagem enviada pelo Formulário de Triagem do site._`;
+
+            // 4. Cria o link do WhatsApp e abre em uma nova aba
+            const linkWhatsapp = `https://api.whatsapp.com/send?phone=${numeroWhatsapp}&text=${mensagem}`;
+            window.open(linkWhatsapp, '_blank');
+        }
+    </script>
+</body>
+</html>
